@@ -161,7 +161,13 @@ It prints:
 
 ## Download the app
 
-Every pull request and every merge to `main` builds an Android APK and the web version. On GitHub, open **Actions**, select the latest successful **CI** run for `main`, then download the `tictactoe-arena-apk` or `tictactoe-arena-web` artifact (you must be signed in to GitHub).
+- **Play in a browser (no install):** https://tictactoe-arena-9ece4.web.app
+- **Android APK:** download `tictactoe-arena.apk` from the latest [GitHub Release](https://github.com/Shahab124/tictactoe-arena/releases/latest), open it on the phone and allow installs from this source.
+- **Laptop:** use the browser link above, or download `tictactoe-arena-web.zip` from the release, extract it, and run `python -m http.server 8000` inside the folder, then open http://localhost:8000.
+
+To publish a new web version, a maintainer runs `flutter build web --release` and then `firebase deploy --only hosting,firestore:rules`.
+
+Every pull request and every merge to `main` also builds an Android APK and the web version. On GitHub, open **Actions**, select the latest successful **CI** run for `main`, then download the `tictactoe-arena-apk` or `tictactoe-arena-web` artifact (you must be signed in to GitHub).
 
 - **Android:** Extract the APK artifact and open `app-release.apk` on your phone. Allow installation from this source if Android asks. Each CI build uses a different debug signing key, so uninstall the old build before installing a new one.
 - **Web:** Extract the web artifact and serve the folder containing `index.html` using the command above. Do not open `index.html` directly as a `file://` URL.
